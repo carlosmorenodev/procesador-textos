@@ -1,0 +1,49 @@
+* {
+  margin:0;
+  padding:0;
+  box-sizing: border-box;
+}
+
+.main-container {
+  height: 100vh;
+    display: grid;
+
+}
+
+.editor-container {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 16px;
+  max-width: 700px;
+  margin: 20px auto;
+  font-family: sans-serif;
+}
+
+.toolbar button {
+  padding: 6px 12px;
+  border: 1px solid #ccc;
+  background: #f9f9f9;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.toolbar button.is-active {
+  background: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+.editor-content {
+  min-height: 150px;
+  outline: none;
+}
+
+/* Estilos internos para el contenido editable de Tiptap */
+.editor-content h1 {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.editor-content ul {
+  padding-left: 20px;
+}

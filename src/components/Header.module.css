@@ -1,0 +1,16 @@
+.mainHeader {   
+    position: fixed;
+    top:0;
+    left:0;
+    width: 10%;
+    height: 100vh;
+    z-index: 1000;
+
+    border-right: solid 1px black;
+
+    padding: 20px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
