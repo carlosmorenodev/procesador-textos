@@ -53,7 +53,7 @@ export async function exportToPDF(
     const pages: HTMLElement[] = [];
 
     // Página actual
-    let currentPage!: HTMLElement;
+    //let currentPage!: HTMLElement;
     let currentContent!: HTMLElement;
 
     // Crear una página nueva
@@ -98,7 +98,7 @@ export async function exportToPDF(
 
         pages.push(page);
 
-        currentPage = page;
+        //currentPage = page;
         currentContent = editable;
     };
 
