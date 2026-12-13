@@ -130,62 +130,62 @@ export async function exportToPDF(
         }
     }
 
-        // ========================================
-        // GENERAR EL PDF
-        // ========================================
+    // ========================================
+    // GENERAR EL PDF
+    // ========================================
 
-        const fileName = documentTitle
-            .trim()
-            .replace(/[<>:"/\\|?*]/g, '')
-            .replace(/\s+/g, '-') || 'documento';
+    const fileName = documentTitle
+        .trim()
+        .replace(/[<>:"/\\|?*]/g, '')
+        .replace(/\s+/g, '-') || 'documento';
 
-        try {
+    try {
 
-            // Esperar a que las fuentes estén cargadas
-            await document.fonts.ready;
+        // Esperar a que las fuentes estén cargadas
+        await document.fonts.ready;
 
-            const pdf = new jsPDF({
-                orientation: 'portrait',
-                unit: 'mm',
-                format: 'a4',
+        const pdf = new jsPDF({
+            orientation: 'portrait',
+            unit: 'mm',
+            format: 'a4',
+        });
+
+        // Capturar cada página por separado
+        for (let i = 0; i < pages.length; i++) {
+
+            const canvas = await html2canvas(pages[i], {
+                scale: 2,
+                useCORS: true,
+                backgroundColor: '#ffffff',
+                logging: false,
+                width: captureWidth,
+                height: captureHeight,
+                windowWidth: captureWidth,
             });
 
-            // Capturar cada página por separado
-            for (let i = 0; i < pages.length; i++) {
+            const imageData = canvas.toDataURL('image/jpeg', 0.98);
 
-                const canvas = await html2canvas(pages[i], {
-                    scale: 2,
-                    useCORS: true,
-                    backgroundColor: '#ffffff',
-                    logging: false,
-                    width: captureWidth,
-                    height: captureHeight,
-                    windowWidth: captureWidth,
-                });
-
-                const imageData = canvas.toDataURL('image/jpeg', 0.98);
-
-                if (i > 0) {
-                    pdf.addPage();
-                }
-
-                pdf.addImage(
-                    imageData,
-                    'JPEG',
-                    marginMM,
-                    marginMM,
-                    availableWidthMM,
-                    availableHeightMM
-                );
+            if (i > 0) {
+                pdf.addPage();
             }
 
-            // Descargar el documento
-            pdf.save(`${fileName}.pdf`);
-
-        } finally {
-
-            // Eliminar el contenedor temporal
-            wrapper.remove();
-
+            pdf.addImage(
+                imageData,
+                'JPEG',
+                marginMM,
+                marginMM,
+                availableWidthMM,
+                availableHeightMM
+            );
         }
+
+        // Descargar el documento
+        pdf.save(`${fileName}.pdf`);
+
+    } finally {
+
+        // Eliminar el contenedor temporal
+        wrapper.remove();
+
     }
+}

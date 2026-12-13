@@ -22,6 +22,23 @@ import {
     type FileHandle,
 } from '../utils/documentFiles';
 
+import {
+    AlignLeft,
+    AlignCenter,
+    AlignRight,
+    AlignJustify,
+    Bold,
+    Italic,
+    List,
+    ListOrdered,
+    FilePlusCorner,
+    FolderOpen,
+    SaveCheck,
+    SavePlus,
+    FileDown
+
+} from 'lucide-react';
+
 import './TextEditor.css';
 
 
@@ -362,6 +379,7 @@ const TextEditor: React.FC = () => {
                     type="button"
                     onClick={handleNewDocument}
                 >
+                    <FilePlusCorner />
                     Nuevo
                 </button>
 
@@ -369,6 +387,7 @@ const TextEditor: React.FC = () => {
                     type="button"
                     onClick={handleOpen}
                 >
+                    <FolderOpen />
                     Abrir
                 </button>
 
@@ -376,6 +395,7 @@ const TextEditor: React.FC = () => {
                     type="button"
                     onClick={handleSave}
                 >
+                    <SaveCheck />
                     Guardar
                 </button>
 
@@ -383,6 +403,7 @@ const TextEditor: React.FC = () => {
                     type="button"
                     onClick={handleSaveAs}
                 >
+                    <SavePlus />
                     Guardar como...
                 </button>
 
@@ -390,6 +411,7 @@ const TextEditor: React.FC = () => {
                     type="button"
                     onClick={handleExportPDF}
                 >
+                    <FileDown />
                     Exportar PDF
                 </button>
 
@@ -495,7 +517,7 @@ const TextEditor: React.FC = () => {
                     }
                     className={editorState?.isBold ? 'is-active' : ''}
                 >
-                    Negrita
+                    <Bold size={14} />
                 </button>
 
 
@@ -508,7 +530,7 @@ const TextEditor: React.FC = () => {
                     }
                     className={editorState?.isItalic ? 'is-active' : ''}
                 >
-                    Cursiva
+                    <Italic size={14} />
                 </button>
 
 
@@ -524,7 +546,7 @@ const TextEditor: React.FC = () => {
                     }
                     className={editorState?.isLeft ? 'is-active' : ''}
                 >
-                    Izquierda
+                    <AlignLeft size={14} />
                 </button>
 
                 <button
@@ -534,7 +556,7 @@ const TextEditor: React.FC = () => {
                     }
                     className={editorState?.isCenter ? 'is-active' : ''}
                 >
-                    Centrar
+                    <AlignCenter size={14} />
                 </button>
 
                 <button
@@ -544,7 +566,7 @@ const TextEditor: React.FC = () => {
                     }
                     className={editorState?.isRight ? 'is-active' : ''}
                 >
-                    Derecha
+                    <AlignRight size={14} />
                 </button>
 
                 <button
@@ -554,7 +576,7 @@ const TextEditor: React.FC = () => {
                     }
                     className={editorState?.isJustify ? 'is-active' : ''}
                 >
-                    Justificar
+                    <AlignJustify size={14} />
                 </button>
 
 
@@ -570,7 +592,7 @@ const TextEditor: React.FC = () => {
                     }
                     className={editorState?.isBulletList ? 'is-active' : ''}
                 >
-                    Lista con viñetas
+                    <List size={14} />
                 </button>
 
                 <button
@@ -580,7 +602,7 @@ const TextEditor: React.FC = () => {
                     }
                     className={editorState?.isOrderedList ? 'is-active' : ''}
                 >
-                    Lista numerada
+                    <ListOrdered size={14} />
                 </button>
 
             </div>
