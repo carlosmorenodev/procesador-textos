@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 
 import {
@@ -36,7 +37,6 @@ import {
     SaveCheck,
     SavePlus,
     FileDown
-
 } from 'lucide-react';
 
 import './TextEditor.css';
@@ -147,37 +147,54 @@ const TextEditor: React.FC = () => {
     const editorState = useEditorState({
         editor,
 
-        selector: ({ editor }) => ({
+        selector: ({ editor }) => {
 
-            isBold: editor?.isActive('bold') ?? false,
+            // Obtener texto completo
+            const text = editor?.getText() ?? '';
 
-            isItalic: editor?.isActive('italic') ?? false,
+            // Contar palabras
+            const wordCount = text.trim()
+                ? text.trim().split(/\s+/).length
+                : 0;
 
-            isLeft:
-                editor?.isActive('paragraph', { textAlign: 'left' }) ??
-                editor?.isActive('heading', { textAlign: 'left' }) ??
-                false,
+            // Contar caracteres (incluidos espacios)
+            const characterCount = text.length;
 
-            isCenter:
-                editor?.isActive('paragraph', { textAlign: 'center' }) ??
-                editor?.isActive('heading', { textAlign: 'center' }) ??
-                false,
+            return {
 
-            isRight:
-                editor?.isActive('paragraph', { textAlign: 'right' }) ??
-                editor?.isActive('heading', { textAlign: 'right' }) ??
-                false,
+                isBold: editor?.isActive('bold') ?? false,
 
-            isJustify:
-                editor?.isActive('paragraph', { textAlign: 'justify' }) ??
-                editor?.isActive('heading', { textAlign: 'justify' }) ??
-                false,
+                isItalic: editor?.isActive('italic') ?? false,
 
-            isBulletList: editor?.isActive('bulletList') ?? false,
+                isLeft:
+                    editor?.isActive('paragraph', { textAlign: 'left' }) ??
+                    editor?.isActive('heading', { textAlign: 'left' }) ??
+                    false,
 
-            isOrderedList: editor?.isActive('orderedList') ?? false,
+                isCenter:
+                    editor?.isActive('paragraph', { textAlign: 'center' }) ??
+                    editor?.isActive('heading', { textAlign: 'center' }) ??
+                    false,
 
-        }),
+                isRight:
+                    editor?.isActive('paragraph', { textAlign: 'right' }) ??
+                    editor?.isActive('heading', { textAlign: 'right' }) ??
+                    false,
+
+                isJustify:
+                    editor?.isActive('paragraph', { textAlign: 'justify' }) ??
+                    editor?.isActive('heading', { textAlign: 'justify' }) ??
+                    false,
+
+                isBulletList: editor?.isActive('bulletList') ?? false,
+
+                isOrderedList: editor?.isActive('orderedList') ?? false,
+
+                wordCount,
+
+                characterCount,
+            };
+        },
     });
 
 
@@ -378,40 +395,45 @@ const TextEditor: React.FC = () => {
                 <button
                     type="button"
                     onClick={handleNewDocument}
+                    title="Nuevo documento"
                 >
-                    <FilePlusCorner />
+                    <FilePlusCorner size={18} />
                     Nuevo
                 </button>
 
                 <button
                     type="button"
                     onClick={handleOpen}
+                    title="Abrir documento"
                 >
-                    <FolderOpen />
+                    <FolderOpen size={18} />
                     Abrir
                 </button>
 
                 <button
                     type="button"
                     onClick={handleSave}
+                    title="Guardar documento"
                 >
-                    <SaveCheck />
+                    <SaveCheck size={18} />
                     Guardar
                 </button>
 
                 <button
                     type="button"
                     onClick={handleSaveAs}
+                    title="Guardar como"
                 >
-                    <SavePlus />
+                    <SavePlus size={18} />
                     Guardar como...
                 </button>
 
                 <button
                     type="button"
                     onClick={handleExportPDF}
+                    title="Exportar PDF"
                 >
-                    <FileDown />
+                    <FileDown size={18} />
                     Exportar PDF
                 </button>
 
@@ -516,6 +538,7 @@ const TextEditor: React.FC = () => {
                         editor.chain().focus().toggleBold().run()
                     }
                     className={editorState?.isBold ? 'is-active' : ''}
+                    title="Negrita"
                 >
                     <Bold size={14} />
                 </button>
@@ -529,6 +552,7 @@ const TextEditor: React.FC = () => {
                         editor.chain().focus().toggleItalic().run()
                     }
                     className={editorState?.isItalic ? 'is-active' : ''}
+                    title="Cursiva"
                 >
                     <Italic size={14} />
                 </button>
@@ -545,6 +569,7 @@ const TextEditor: React.FC = () => {
                         editor.chain().focus().setTextAlign('left').run()
                     }
                     className={editorState?.isLeft ? 'is-active' : ''}
+                    title="Alinear a la izquierda"
                 >
                     <AlignLeft size={14} />
                 </button>
@@ -555,6 +580,7 @@ const TextEditor: React.FC = () => {
                         editor.chain().focus().setTextAlign('center').run()
                     }
                     className={editorState?.isCenter ? 'is-active' : ''}
+                    title="Centrar"
                 >
                     <AlignCenter size={14} />
                 </button>
@@ -565,6 +591,7 @@ const TextEditor: React.FC = () => {
                         editor.chain().focus().setTextAlign('right').run()
                     }
                     className={editorState?.isRight ? 'is-active' : ''}
+                    title="Alinear a la derecha"
                 >
                     <AlignRight size={14} />
                 </button>
@@ -575,6 +602,7 @@ const TextEditor: React.FC = () => {
                         editor.chain().focus().setTextAlign('justify').run()
                     }
                     className={editorState?.isJustify ? 'is-active' : ''}
+                    title="Justificar"
                 >
                     <AlignJustify size={14} />
                 </button>
@@ -591,6 +619,7 @@ const TextEditor: React.FC = () => {
                         editor.chain().focus().toggleBulletList().run()
                     }
                     className={editorState?.isBulletList ? 'is-active' : ''}
+                    title="Lista con viñetas"
                 >
                     <List size={14} />
                 </button>
@@ -601,6 +630,7 @@ const TextEditor: React.FC = () => {
                         editor.chain().focus().toggleOrderedList().run()
                     }
                     className={editorState?.isOrderedList ? 'is-active' : ''}
+                    title="Lista numerada"
                 >
                     <ListOrdered size={14} />
                 </button>
@@ -622,6 +652,7 @@ const TextEditor: React.FC = () => {
                             editor.chain().focus().toggleBold().run()
                         }
                         className={editorState?.isBold ? 'is-active' : ''}
+                        title="Negrita"
                     >
                         <Bold size={14} />
                     </button>
@@ -632,6 +663,7 @@ const TextEditor: React.FC = () => {
                             editor.chain().focus().toggleItalic().run()
                         }
                         className={editorState?.isItalic ? 'is-active' : ''}
+                        title="Cursiva"
                     >
                         <Italic size={14} />
                     </button>
@@ -642,6 +674,7 @@ const TextEditor: React.FC = () => {
                             editor.chain().focus().setTextAlign('left').run()
                         }
                         className={editorState?.isLeft ? 'is-active' : ''}
+                        title="Alinear a la izquierda"
                     >
                         <AlignLeft size={14} />
                     </button>
@@ -652,6 +685,7 @@ const TextEditor: React.FC = () => {
                             editor.chain().focus().setTextAlign('center').run()
                         }
                         className={editorState?.isCenter ? 'is-active' : ''}
+                        title="Centrar"
                     >
                         <AlignCenter size={14} />
                     </button>
@@ -662,6 +696,7 @@ const TextEditor: React.FC = () => {
                             editor.chain().focus().setTextAlign('right').run()
                         }
                         className={editorState?.isRight ? 'is-active' : ''}
+                        title="Alinear a la derecha"
                     >
                         <AlignRight size={14} />
                     </button>
@@ -672,6 +707,7 @@ const TextEditor: React.FC = () => {
                             editor.chain().focus().setTextAlign('justify').run()
                         }
                         className={editorState?.isJustify ? 'is-active' : ''}
+                        title="Justificar"
                     >
                         <AlignJustify size={14} />
                     </button>
@@ -689,6 +725,25 @@ const TextEditor: React.FC = () => {
                 editor={editor}
                 className="editor-content"
             />
+
+
+            {/* ========================================
+                BARRA DE ESTADO
+            ======================================== */}
+
+            <div className="word-counter">
+
+                <span>
+                    Palabras: <strong>{editorState?.wordCount ?? 0}</strong>
+                </span>
+
+                <span className="counter-divider">|</span>
+
+                <span>
+                    Caracteres: <strong>{editorState?.characterCount ?? 0}</strong>
+                </span>
+
+            </div>
 
         </div>
     );

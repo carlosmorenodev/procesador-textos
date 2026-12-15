@@ -1,12 +1,13 @@
 * {
-  margin:0;
-  padding:0;
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
 }
 
 .main-container {
   height: 100vh;
-    display: grid;
+  display: grid;
+
 
 }
 
