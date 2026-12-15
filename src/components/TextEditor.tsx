@@ -623,7 +623,7 @@ const TextEditor: React.FC = () => {
                         }
                         className={editorState?.isBold ? 'is-active' : ''}
                     >
-                        Negrita
+                        <Bold size={14} />
                     </button>
 
                     <button
@@ -633,7 +633,37 @@ const TextEditor: React.FC = () => {
                         }
                         className={editorState?.isItalic ? 'is-active' : ''}
                     >
-                        Cursiva
+                        <Italic size={14} />
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={() =>
+                            editor.chain().focus().setTextAlign('left').run()
+                        }
+                        className={editorState?.isLeft ? 'is-active' : ''}
+                    >
+                        <AlignLeft size={14} />
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={() =>
+                            editor.chain().focus().setTextAlign('center').run()
+                        }
+                        className={editorState?.isCenter ? 'is-active' : ''}
+                    >
+                        <AlignCenter size={14} />
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={() =>
+                            editor.chain().focus().setTextAlign('right').run()
+                        }
+                        className={editorState?.isRight ? 'is-active' : ''}
+                    >
+                        <AlignRight size={14} />
                     </button>
 
                     <button
@@ -643,7 +673,7 @@ const TextEditor: React.FC = () => {
                         }
                         className={editorState?.isJustify ? 'is-active' : ''}
                     >
-                        Justificar
+                        <AlignJustify size={14} />
                     </button>
 
                 </div>
