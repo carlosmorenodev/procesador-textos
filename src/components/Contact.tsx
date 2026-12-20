@@ -1,22 +1,50 @@
-
+import { Mail, Globe, ExternalLink } from 'lucide-react';
 
 const Contact = () => {
     return (
-        <div className="contact">
-            <div>
-                <b>Email: </b><a href="mailto:carlosmorenomartindev@gmail.com">carlosmorenomartindev@gmail.com</a>
+        <footer className="contact">
+            <div className="contact-item">
+                <Mail size={14} aria-hidden="true" />
+                <strong>Email:</strong>
+                <a href="mailto:carlosmorenomartindev@gmail.com">
+                    carlosmorenomartindev@gmail.com
+                </a>
             </div>
-            <div>
-                <b>Github: </b><a href="https://github.com/carlosmorenodev">https://github.com/carlosmorenodev</a>
+            <div className="contact-item">
+                <ExternalLink size={14} aria-hidden="true" />
+                <strong>GitHub:</strong>
+                <a
+                    href="https://github.com/carlosmorenodev"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    carlosmorenodev
+                </a>
             </div>
-            <div>
-                <b>Portfolio: </b><a href="https://carlosmorenodev.vercel.app/">https://carlosmorenodev.vercel.app/</a>
+            <div className="contact-item">
+                <Globe size={14} aria-hidden="true" />
+                <strong>Portfolio:</strong>
+                <a
+                    href="https://carlosmorenodev.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    carlosmorenodev.vercel.app
+                </a>
             </div>
-            <div>
-                <b>Linkedin: </b><a href="https://www.linkedin.com/in/carlosmorenomartindev/">https://www.linkedin.com/in/carlosmorenomartindev/</a>
+            <div className="contact-item">
+                <ExternalLink size={14} aria-hidden="true" />
+                <strong>LinkedIn:</strong>
+                <a
+                    href="https://www.linkedin.com/in/carlosmorenomartindev/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    carlosmorenomartindev
+                </a>
             </div>
-        </div>
-    )
-}
+        </footer>
+    );
+};
 
-export default Contact
+export default Contact;

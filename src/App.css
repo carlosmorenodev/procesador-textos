@@ -4,60 +4,58 @@
   box-sizing: border-box;
 }
 
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: #f1f5f9;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 .main-container {
   height: 100vh;
-  display: grid;
-  position: relative;
-
-}
-
-.editor-container {
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  padding: 16px;
-  max-width: 700px;
-  margin: 20px auto;
-  font-family: sans-serif;
-}
-
-.toolbar button {
-  padding: 6px 12px;
-  border: 1px solid #ccc;
-  background: #f9f9f9;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-.toolbar button.is-active {
-  background: #007bff;
-  color: white;
-  border-color: #007bff;
-}
-
-.editor-content {
-  min-height: 150px;
-  outline: none;
-}
-
-/* Estilos internos para el contenido editable de Tiptap */
-.editor-content h1 {
-  font-size: 1.8rem;
-  margin-bottom: 0.5rem;
-}
-
-.editor-content ul {
-  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: #f1f5f9;
 }
 
 .contact {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  border: solid 2px black;
-  padding: 5px;
+  order: 2;
+  flex-shrink: 0;
+  background-color: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  padding: 8px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 20px;
+  font-size: 12.5px;
+  color: #64748b;
+}
+
+.contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.contact-item strong {
+  color: #475569;
+  font-weight: 600;
 }
 
 .contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   text-decoration: none;
-  color: black;
+  color: #475569;
+  transition: color 0.15s ease;
+}
+
+.contact a:hover {
+  color: #2563eb;
+  text-decoration: underline;
 }

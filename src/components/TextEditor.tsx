@@ -36,7 +36,8 @@ import {
     FolderOpen,
     SaveCheck,
     SavePlus,
-    FileDown
+    FileDown,
+    FileText
 } from 'lucide-react';
 
 import './TextEditor.css';
@@ -382,60 +383,68 @@ const TextEditor: React.FC = () => {
 
             <div className="file-toolbar">
 
-                <input
-                    type="text"
-                    value={documentTitle}
-                    onChange={(e) =>
-                        setDocumentTitle(e.target.value)
-                    }
-                    aria-label="Nombre del documento"
-                    placeholder="Nombre del documento"
-                />
+                <div className="file-brand">
+                    <span className="doc-icon" aria-hidden="true">
+                        <FileText size={18} />
+                    </span>
+                    <input
+                        type="text"
+                        value={documentTitle}
+                        onChange={(e) =>
+                            setDocumentTitle(e.target.value)
+                        }
+                        aria-label="Nombre del documento"
+                        placeholder="Documento sin título"
+                    />
+                </div>
 
-                <button
-                    type="button"
-                    onClick={handleNewDocument}
-                    title="Nuevo documento"
-                >
-                    <FilePlusCorner size={18} />
-                    Nuevo
-                </button>
+                <div className="file-actions">
+                    <button
+                        type="button"
+                        onClick={handleNewDocument}
+                        title="Nuevo documento"
+                    >
+                        <FilePlusCorner size={16} />
+                        <span>Nuevo</span>
+                    </button>
 
-                <button
-                    type="button"
-                    onClick={handleOpen}
-                    title="Abrir documento"
-                >
-                    <FolderOpen size={18} />
-                    Abrir
-                </button>
+                    <button
+                        type="button"
+                        onClick={handleOpen}
+                        title="Abrir documento"
+                    >
+                        <FolderOpen size={16} />
+                        <span>Abrir</span>
+                    </button>
 
-                <button
-                    type="button"
-                    onClick={handleSave}
-                    title="Guardar documento"
-                >
-                    <SaveCheck size={18} />
-                    Guardar
-                </button>
+                    <button
+                        type="button"
+                        onClick={handleSave}
+                        title="Guardar documento"
+                    >
+                        <SaveCheck size={16} />
+                        <span>Guardar</span>
+                    </button>
 
-                <button
-                    type="button"
-                    onClick={handleSaveAs}
-                    title="Guardar como"
-                >
-                    <SavePlus size={18} />
-                    Guardar como...
-                </button>
+                    <button
+                        type="button"
+                        onClick={handleSaveAs}
+                        title="Guardar como"
+                    >
+                        <SavePlus size={16} />
+                        <span>Guardar como...</span>
+                    </button>
 
-                <button
-                    type="button"
-                    onClick={handleExportPDF}
-                    title="Exportar PDF"
-                >
-                    <FileDown size={18} />
-                    Exportar PDF
-                </button>
+                    <button
+                        type="button"
+                        className="btn-primary"
+                        onClick={handleExportPDF}
+                        title="Exportar PDF"
+                    >
+                        <FileDown size={16} />
+                        <span>Exportar PDF</span>
+                    </button>
+                </div>
 
             </div>
 
