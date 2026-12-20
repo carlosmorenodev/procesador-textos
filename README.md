@@ -1,5 +1,7 @@
 # Procesador de Textos
 
+![Procesador de textos](./public/procesador-textos.png)
+
 Procesador de textos web desarrollado con **React**, **TypeScript**, **Vite** y **Tiptap**. Permite redactar y dar formato a documentos de texto enriquecido, guardarlos y abrirlos en formato `.json` desde el equipo local, consultar estadísticas en tiempo real y exportarlos a PDF en formato A4.
 
 ## Características
