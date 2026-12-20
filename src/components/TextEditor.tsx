@@ -134,7 +134,7 @@ const TextEditor: React.FC = () => {
 
         content: `
             <p style="text-align: justify;">
-                ¡Hola! Prueba seleccionando texto y cambiando el tamaño de fuente o la tipografía.
+                Empieza a escribir...
             </p>
         `,
     });

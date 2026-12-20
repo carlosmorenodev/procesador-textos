@@ -7,7 +7,7 @@
 .main-container {
   height: 100vh;
   display: grid;
-
+  position: relative;
 
 }
 
@@ -47,4 +47,17 @@
 
 .editor-content ul {
   padding-left: 20px;
+}
+
+.contact {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  border: solid 2px black;
+  padding: 5px;
+}
+
+.contact a {
+  text-decoration: none;
+  color: black;
 }
